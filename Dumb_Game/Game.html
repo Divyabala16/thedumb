@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+    <head>
+      <title>Game</title>
+      <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        
+        <h1>Welcome</h1>
+        <h3>lets start !</h3>
+        <h4>I picked my number! <br> Start Guessing</h4>
+        <h3>enter your guessed number</h3><br>
+        <input id="num1" placeholder="guess if you can" value="" type="number" min="1" max="100">
+        <button onclick="check()">Check</button>
+
+        <h4 id="res">Result</h4>
+        <script>  
+                      
+            var a = Math.floor(Math.random() * 100) + 1;
+            function check(){
+
+               console.log(a);
+               
+               var count = 0;
+               count++;
+                 
+
+               var value = parseInt(document.getElementById("num1").value);
+                if (value == a){
+                    document.getElementById("res").textContent =
+                    "You guessed it right! The number was " + a ;
+                }
+                else if (value < a){
+                    document.getElementById("res").textContent =
+                    "Go Higher ↗️";
+                }
+                else if (value > a){
+                    document.getElementById("res").textContent =
+                    "Go Lower ⬇️";
+                }
+                else if (value < 1 || value > 100){
+                    document.getElementById("res").textContent =
+                    "Invalid input. Please enter a number between 1 and 100.";
+                }
+            }         
+        </script>
+        
+    </body>
+</html>

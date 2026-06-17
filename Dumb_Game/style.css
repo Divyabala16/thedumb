@@ -1,0 +1,284 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-deep:   #080c14;
+  --bg-panel:  #0d1526;
+  --neon-cyan: #00f5ff;
+  --neon-pink: #ff2d78;
+  --neon-gold: #ffd700;
+  --text-base: #c8d8e8;
+  --text-dim:  #5a7a99;
+  --border:    #1a3050;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-deep);
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--text-base);
+  font-family: 'Share Tech Mono', monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px 60px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+  z-index: 9999;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  color: var(--neon-cyan);
+  text-shadow:
+    0 0 8px var(--neon-cyan),
+    0 0 24px var(--neon-cyan),
+    0 0 60px rgba(0, 245, 255, 0.4);
+  margin-bottom: 32px;
+  animation: flicker 6s infinite;
+}
+
+h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--neon-pink);
+  text-shadow: 0 0 10px var(--neon-pink), 0 0 30px rgba(255, 45, 120, 0.4);
+  margin-bottom: 20px;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--neon-gold);
+  letter-spacing: 0.12em;
+  margin: 22px 0 12px;
+  text-shadow: 0 0 8px var(--neon-gold);
+}
+
+h4 {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-base);
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+}
+
+#r {
+  width: 511px ;
+  height: auto ;
+  min-height: 511px;
+  padding: 28px 32px 32px;
+  background: var(--bg-panel);
+  border: 2px solid var(--neon-cyan) ;
+  border-radius: 4px;
+  position: relative;
+  animation: borderPulse 3s ease-in-out infinite;
+  box-shadow:
+    0 0 12px rgba(0, 245, 255, 0.3),
+    inset 0 0 20px rgba(0, 245, 255, 0.04);
+}
+
+#r::before, #r::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--neon-pink);
+  border-style: solid;
+}
+#r::before {
+  top: -2px; left: -2px;
+  border-width: 3px 0 0 3px;
+}
+#r::after {
+  bottom: -2px; right: -2px;
+  border-width: 0 3px 3px 0;
+}
+
+#r p {
+  font-size: 0.92rem;
+  line-height: 2;
+  color: var(--text-base);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+#r p:last-of-type { border-bottom: none; }
+
+#r h4 {
+  margin-top: 20px;
+  color: var(--neon-gold);
+  text-shadow: 0 0 6px var(--neon-gold);
+}
+
+button {
+  margin-top: 24px;
+  background: transparent;
+  border: 2px solid var(--neon-cyan);
+  border-radius: 3px;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.25s;
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.25);
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--neon-cyan);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+button:hover::before { opacity: 0.12; }
+
+button:hover {
+  box-shadow:
+    0 0 20px rgba(0, 245, 255, 0.6),
+    0 0 40px rgba(0, 245, 255, 0.25);
+}
+
+button a,
+button:not(:has(a)) {
+  display: inline-block;
+  padding: 12px 36px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  text-decoration: none;
+  text-shadow: 0 0 8px var(--neon-cyan);
+  position: relative;
+  z-index: 1;
+}
+
+body > h1:first-child,
+body > h3,
+body > h4 {
+  text-align: center;
+}
+input[type="number"] {
+  background: var(--bg-panel);
+  border: 1.5px solid var(--neon-cyan);
+  border-radius: 3px;
+  color: var(--neon-cyan);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  padding: 10px 16px;
+  width: 230px;
+  outline: none;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  box-shadow: 0 0 6px rgba(0, 245, 255, 0.15);
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+input[type="number"]::placeholder { color: var(--text-dim); }
+
+input[type="number"]:focus {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 14px rgba(255, 45, 120, 0.45);
+}
+
+#res {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 28px;
+  padding: 16px 28px;
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg-panel);
+  color: var(--text-dim);
+  display: inline-block;
+  min-width: 320px;
+  text-align: center;
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+/* JS can add these classes to #res for dynamic colour */
+#res.correct {
+  color: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 16px rgba(0, 245, 255, 0.4);
+  animation: winPulse 0.6s ease-out;
+}
+
+#res.higher, #res.lower {
+  color: var(--neon-pink);
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 12px rgba(255, 45, 120, 0.35);
+}
+
+/* ── Animations ───────────────────────────────────────────── */
+@keyframes borderPulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(0, 245, 255, 0.3), inset 0 0 20px rgba(0, 245, 255, 0.04); }
+  50%       { box-shadow: 0 0 28px rgba(0, 245, 255, 0.65), inset 0 0 30px rgba(0, 245, 255, 0.08); }
+}
+
+@keyframes flicker {
+  0%, 94%, 96%, 100% { opacity: 1; }
+  95%                 { opacity: 0.6; }
+}
+
+@keyframes winPulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 560px) {
+  #r { width: 100% !important; }
+  input[type="number"] { width: 100%; max-width: 280px; }
+  #res { min-width: unset; width: 90%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
